@@ -1,0 +1,19 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: distributed-processing:latest
+    container_name: distributed-processing-app
+    # Required for Python multiprocessing Pool and RawArray (/dev/shm)
+    shm_size: "1gb"
+    environment:
+      - QT_API=pyside6
+      - MPLCONFIGDIR=/tmp/matplotlib
+      - DISPLAY=${DISPLAY:-:0}
+      # Uncomment for headless verification without X11:
+      # - QT_QPA_PLATFORM=offscreen
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
